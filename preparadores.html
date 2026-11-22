@@ -382,7 +382,12 @@
 
   footer a { color: var(--gold); text-decoration: none; opacity: 0.7; margin: 0 8px; }
   footer a:hover { opacity: 1; }
+  .gauth { border: 1px solid rgba(201,162,39,.45); border-radius: 8px; padding: 16px; margin: 0 0 22px; }
+  .gauth p { margin: 0 0 10px; font-size: .95rem; }
+  .gauth-ok { font-weight: 600; margin: 0 !important; }
+  [hidden] { display: none !important; }
 </style>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
 
@@ -397,10 +402,17 @@
 
 <main>
   <div class="form-wrap">
-    <form id="prepForm" action="https://formspree.io/f/mykajblp" method="POST">
+    <form id="prepForm" action="https://script.google.com/macros/s/AKfycbzvwAp5EQE6Uln9QmVbxbOxDP-uEj8botACmVZOlPUXx64GUtBuYOY5BtZgVtjJMGvn/exec" method="POST">
       <input type="hidden" name="_subject" value="Radiografía de tu Cante — Nuevo preparador">
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <input type="hidden" name="tipo" value="Preparador">
+
+      <div class="gauth" id="gauth">
+        <p id="gtext"><strong>Paso 1.</strong> Entra con tu cuenta de Google para enviar el formulario. Solo recibimos tu nombre y tu email.</p>
+        <div id="gbtn"></div>
+        <p class="gauth-ok" id="gok" hidden></p>
+      </div>
+      <input type="hidden" name="id_token" id="idToken">
 
       <!-- 1. DATOS -->
       <div class="block">
@@ -663,6 +675,13 @@
   // Envío
   document.getElementById('prepForm').addEventListener('submit', function(e) {
     e.preventDefault();
+    if (!document.getElementById('idToken').value) {
+      var er0 = document.getElementById('formError');
+      er0.textContent = 'Primero entra con tu cuenta de Google (Paso 1).';
+      er0.hidden = false;
+      document.getElementById('gauth').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
     var form = this;
     var ok = true;
 
@@ -681,28 +700,58 @@
     btn.disabled = true;
     btn.textContent = 'Enviando...';
 
-    // Agrupa las opciones múltiples en un solo campo legible
-    var data = new FormData(form);
-    ['materias', 'disponibilidad'].forEach(function(k) {
-      var vals = data.getAll(k);
-      data.delete(k);
-      data.append(k, vals.join(', '));
-    });
-
-    fetch(form.action, {
-      method: 'POST',
-      body: data,
-      headers: { 'Accept': 'application/json' }
-    }).then(function(r) {
-      if (!r.ok) throw new Error();
+    var iframeName = 'submitFrame_' + Date.now();
+    var iframe = document.createElement('iframe');
+    iframe.name = iframeName; iframe.style.display = 'none';
+    document.body.appendChild(iframe);
+    form.target = iframeName;
+    form.enctype = 'application/x-www-form-urlencoded';
+    var finalizado = false;
+    function limpiar() { finalizado = true; window.removeEventListener('message', alRecibir); form.target = ''; }
+    function exito() {
+      if (finalizado) return; limpiar();
       form.hidden = true;
-      document.getElementById('thanks').hidden = false;
-      window.scrollTo({ top: document.querySelector('main').offsetTop - 20, behavior: 'smooth' });
-    }).catch(function() {
-      // Respaldo: envío clásico a Formspree (con su página de verificación), para no perder la solicitud
-      btn.textContent = 'Enviando...';
-      HTMLFormElement.prototype.submit.call(form);
-    });
+      document.getElementById('thanks').hidden = false; window.scrollTo({ top: document.querySelector('main').offsetTop - 20, behavior: 'smooth' });
+    }
+    function fallo() {
+      if (finalizado) return; limpiar();
+      err.textContent = 'No hemos podido confirmar el envío. Inténtalo de nuevo o escríbenos a radiografiadetucante@gmail.com.';
+      err.hidden = false; btn.disabled = false; btn.textContent = 'Enviar mi solicitud →';
+    }
+    function alRecibir(ev) {
+      var host = ''; try { host = new URL(ev.origin).hostname; } catch (e) {}
+      if (!/googleusercontent\.com$/.test(host)) return;
+      if (ev.data && ev.data.radiografia) { if (ev.data.ok) exito(); else fallo(); }
+    }
+    window.addEventListener('message', alRecibir);
+    HTMLFormElement.prototype.submit.call(form);
+    setTimeout(fallo, 20000);
+  });
+
+  // ---- Entrar con Google ----
+  var GOOGLE_CLIENT_ID = '670763439798-9le0tr5fkhm9kticibgpgamek8h3ml8a.apps.googleusercontent.com';
+  function onGoogleCredential(resp) {
+    document.getElementById('idToken').value = resp.credential;
+    var datos = {};
+    try {
+      var b = resp.credential.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      datos = JSON.parse(decodeURIComponent(escape(atob(b))));
+    } catch (e) {}
+    var mail = document.getElementById('email');
+    if (datos.email) { mail.value = datos.email; mail.readOnly = true; }
+    var nom = document.getElementById('nombre');
+    if (datos.name && !nom.value) nom.value = datos.name;
+    document.getElementById('gbtn').hidden = true;
+    document.getElementById('gtext').hidden = true;
+    var ok = document.getElementById('gok');
+    ok.textContent = 'Has entrado como ' + (datos.email || 'tu cuenta de Google') + '.';
+    ok.hidden = false;
+  }
+  window.addEventListener('load', function () {
+    if (!(window.google && google.accounts && google.accounts.id)) return;
+    google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: onGoogleCredential });
+    google.accounts.id.renderButton(document.getElementById('gbtn'),
+      { theme: 'outline', size: 'large', text: 'signin_with', locale: 'es' });
   });
 </script>
 
