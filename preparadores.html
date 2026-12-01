@@ -700,14 +700,8 @@
     btn.disabled = true;
     btn.textContent = 'Enviando...';
 
-    var iframeName = 'submitFrame_' + Date.now();
-    var iframe = document.createElement('iframe');
-    iframe.name = iframeName; iframe.style.display = 'none';
-    document.body.appendChild(iframe);
-    form.target = iframeName;
-    form.enctype = 'application/x-www-form-urlencoded';
     var finalizado = false;
-    function limpiar() { finalizado = true; window.removeEventListener('message', alRecibir); form.target = ''; }
+    function limpiar() { finalizado = true; }
     function exito() {
       if (finalizado) return; limpiar();
       form.hidden = true;
@@ -718,14 +712,12 @@
       err.textContent = 'No hemos podido confirmar el envío. Inténtalo de nuevo o escríbenos a radiografiadetucante@gmail.com.';
       err.hidden = false; btn.disabled = false; btn.textContent = 'Enviar mi solicitud →';
     }
-    function alRecibir(ev) {
-      var host = ''; try { host = new URL(ev.origin).hostname; } catch (e) {}
-      if (!/googleusercontent\.com$/.test(host)) return;
-      if (ev.data && ev.data.radiografia) { if (ev.data.ok) exito(); else fallo(); }
-    }
-    window.addEventListener('message', alRecibir);
-    HTMLFormElement.prototype.submit.call(form);
-    setTimeout(fallo, 20000);
+    var ctl = new AbortController();
+    var to = setTimeout(function () { ctl.abort(); fallo(); }, 20000);
+    fetch(form.action, { method: 'POST', body: new URLSearchParams(new FormData(form)), signal: ctl.signal })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { clearTimeout(to); if (j && j.ok) exito(); else fallo(); })
+      .catch(function () { clearTimeout(to); fallo(); });
   });
 
   // ---- Entrar con Google ----
