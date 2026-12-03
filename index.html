@@ -1237,6 +1237,31 @@
 
         </div>
 
+        <div class="group" id="grupoHorario">
+          <p class="group-title">¿Cuándo te viene bien?</p>
+          <p class="hint">Las sesiones son siempre a partir de las 15:00. Marca todos los días y franjas que te vengan bien: cuantos más, antes te proponemos preparador.</p>
+
+          <p class="sub-q">Días</p>
+          <div class="chips" id="diasAlumna">
+            <input type="checkbox" id="d-1" name="dias" value="Lunes"><label for="d-1">Lunes</label>
+            <input type="checkbox" id="d-2" name="dias" value="Martes"><label for="d-2">Martes</label>
+            <input type="checkbox" id="d-3" name="dias" value="Miércoles"><label for="d-3">Miércoles</label>
+            <input type="checkbox" id="d-4" name="dias" value="Jueves"><label for="d-4">Jueves</label>
+            <input type="checkbox" id="d-5" name="dias" value="Viernes"><label for="d-5">Viernes</label>
+          </div>
+
+          <p class="sub-q">Franja horaria</p>
+          <div class="chips" id="tramosAlumna">
+            <input type="checkbox" id="t-1" name="tramos" value="15:00-18:00"><label for="t-1">De 15:00 a 18:00</label>
+            <input type="checkbox" id="t-2" name="tramos" value="18:00-21:00"><label for="t-2">De 18:00 a 21:00</label>
+          </div>
+
+          <div class="check" style="margin-top:16px">
+            <input type="checkbox" id="finde" name="finde" value="Sí">
+            <label for="finde">Me interesan también los fines de semana</label>
+          </div>
+        </div>
+
         <div class="field">
           <label for="mensaje">¿Qué esperas de la sesión? <span class="opt">(opcional)</span></label>
           <textarea id="mensaje" name="mensaje"></textarea>
@@ -1414,6 +1439,18 @@
       err.textContent = 'Marca al menos una materia.';
       err.hidden = false;
       document.getElementById('materiasAlumna').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    if (!form.querySelector('input[name="dias"]:checked') && !form.querySelector('input[name="finde"]:checked')) {
+      err.textContent = 'Marca al menos un día de la semana (o los fines de semana).';
+      err.hidden = false;
+      document.getElementById('diasAlumna').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    if (!form.querySelector('input[name="tramos"]:checked')) {
+      err.textContent = 'Marca al menos una franja horaria.';
+      err.hidden = false;
+      document.getElementById('tramosAlumna').scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
     document.getElementById('provincia').required = document.getElementById('prov-si').checked;
