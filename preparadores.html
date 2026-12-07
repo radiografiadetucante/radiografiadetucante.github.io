@@ -677,11 +677,14 @@
   // Envío
   document.getElementById('prepForm').addEventListener('submit', function(e) {
     e.preventDefault();
-    if (!document.getElementById('idToken').value) {
+    if (!tokenVigente()) {
+      esperandoEnvio = true;
       var er0 = document.getElementById('formError');
-      er0.textContent = 'Primero entra con tu cuenta de Google (Paso 1).';
+      er0.textContent = 'Para enviar, confirma tu cuenta de Google en el Paso 1. En cuanto lo hagas, se enviará sola: no tienes que volver a rellenar nada.';
       er0.hidden = false;
+      mostrarBotonGoogle();
       document.getElementById('gauth').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      try { google.accounts.id.prompt(); } catch (eP) {}
       return;
     }
     var form = this;
@@ -728,13 +731,32 @@
 
   // ---- Entrar con Google ----
   var GOOGLE_CLIENT_ID = '670763439798-9le0tr5fkhm9kticibgpgamek8h3ml8a.apps.googleusercontent.com';
-  function onGoogleCredential(resp) {
-    document.getElementById('idToken').value = resp.credential;
-    var datos = {};
+  // El inicio de sesión se guarda mientras dure la pestaña, por si el móvil recarga la página
+  var CLAVE_TOKEN = 'rtc_google_token';
+  var esperandoEnvio = false;
+  function datosToken(t) {
     try {
-      var b = resp.credential.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
-      datos = JSON.parse(decodeURIComponent(escape(atob(b))));
-    } catch (e) {}
+      var b = String(t).split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      return JSON.parse(decodeURIComponent(escape(atob(b))));
+    } catch (e) { return {}; }
+  }
+  function tokenVigente() {
+    var t = document.getElementById('idToken').value;
+    if (!t) return false;
+    var d = datosToken(t);
+    return !d.exp || d.exp * 1000 > Date.now() + 60000;
+  }
+  function mostrarBotonGoogle() {
+    document.getElementById('idToken').value = '';
+    try { sessionStorage.removeItem(CLAVE_TOKEN); } catch (e) {}
+    document.getElementById('gbtn').hidden = false;
+    document.getElementById('gtext').hidden = false;
+    document.getElementById('gok').hidden = true;
+  }
+  function onGoogleCredential(resp, restaurado) {
+    document.getElementById('idToken').value = resp.credential;
+    try { sessionStorage.setItem(CLAVE_TOKEN, resp.credential); } catch (e) {}
+    var datos = datosToken(resp.credential);
     var mail = document.getElementById('email');
     if (datos.email) { mail.value = datos.email; mail.readOnly = true; }
     var nom = document.getElementById('nombre');
@@ -744,7 +766,14 @@
     var ok = document.getElementById('gok');
     ok.textContent = 'Has entrado como ' + (datos.email || 'tu cuenta de Google') + '.';
     ok.hidden = false;
-    cargarMisDatos(resp.credential);
+    var tel = document.getElementById('telefono');
+    if (!esperandoEnvio && !(restaurado && tel && tel.value)) cargarMisDatos(resp.credential);
+    if (esperandoEnvio) {
+      esperandoEnvio = false;
+      document.getElementById('formError').hidden = true;
+      var f = document.getElementById('prepForm');
+      if (f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event('submit', { cancelable: true }));
+    }
   }
 
   // ---- Si ya estaba registrado, rellenar el formulario con sus datos ----
@@ -794,6 +823,14 @@
       })
       .catch(function () { aviso.hidden = true; });
   }
+  (function () {
+    var guardado = null;
+    try { guardado = sessionStorage.getItem(CLAVE_TOKEN); } catch (e) {}
+    if (!guardado) return;
+    var d = datosToken(guardado);
+    if (d.exp && d.exp * 1000 > Date.now() + 60000) onGoogleCredential({ credential: guardado }, true);
+    else { try { sessionStorage.removeItem(CLAVE_TOKEN); } catch (e) {} }
+  })();
   window.addEventListener('load', function () {
     if (!(window.google && google.accounts && google.accounts.id)) return;
     google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: onGoogleCredential });
