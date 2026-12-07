@@ -398,6 +398,7 @@
   <h1>Únete como<br><em>preparador</em></h1>
   <p>Escucha a opositores que no te conocen y ayúdales a llegar mejor al examen. Rellena en unos segundos este formulario y te avisaremos cuando haya un opositor para ti.</p>
   <p style="margin-top:12px">Te enviaremos cada cita con la fecha y el enlace de la videollamada. Un clic y estás dentro, sin instalar nada.</p>
+  <p style="margin-top:12px"><strong>¿Ya eres preparador y quieres cambiar tus horarios o algún dato?</strong> Vuelve a rellenar este formulario: al entrar verás tus datos actuales y basta con que cambies lo que quieras.</p>
 </header>
 
 <main>
@@ -411,6 +412,7 @@
         <p id="gtext"><strong>Paso 1.</strong> Entra con tu cuenta de Google para enviar el formulario. Solo recibimos tu nombre y tu email.</p>
         <div id="gbtn"></div>
         <p class="gauth-ok" id="gok" hidden></p>
+        <p class="note" id="gprev" hidden></p>
       </div>
       <input type="hidden" name="id_token" id="idToken">
 
@@ -480,7 +482,7 @@
       <!-- 4. DISPONIBILIDAD -->
       <div class="block">
         <h2 class="block-title">Disponibilidad habitual</h2>
-        <p class="q">Marca las horas a las que sueles poder empezar una sesión. El opositor elegirá entre estos huecos y tú siempre confirmarás la cita antes de cerrarla. Podrás cambiar tu disponibilidad cuando quieras con el enlace que te enviaremos.</p>
+        <p class="q">Marca las horas a las que sueles poder empezar una sesión. El opositor elegirá entre estos huecos y tú siempre confirmarás la cita antes de cerrarla. Si más adelante cambia tu disponibilidad, basta con volver a rellenar este formulario.</p>
         <div class="grid-wrap">
           <table class="avail" id="availTable">
             <thead><tr><th></th></tr></thead>
@@ -561,8 +563,8 @@
     </form>
 
     <div class="thanks" id="thanks" hidden>
-      <h2>¡Gracias por unirte!</h2>
-      <p>Hemos recibido tus datos. Nuestro equipo se pondrá en contacto contigo en breve.<br>Si cambia tu disponibilidad, puedes volver a rellenar este formulario cuando quieras.</p>
+      <h2 id="thanksTitle">¡Gracias por unirte!</h2>
+      <p id="thanksText">Hemos recibido tus datos. Nuestro equipo se pondrá en contacto contigo en breve.<br>Si cambia tu disponibilidad, puedes volver a rellenar este formulario cuando quieras.</p>
       <p style="margin-top:16px"><a href="index.html">Volver a la web</a></p>
     </div>
   </div>
@@ -705,12 +707,16 @@
     function exito() {
       if (finalizado) return; limpiar();
       form.hidden = true;
+      if (yaRegistrado) {
+        document.getElementById('thanksTitle').textContent = '¡Datos actualizados!';
+        document.getElementById('thanksText').textContent = 'Hemos guardado tus cambios. A partir de ahora te propondremos sesiones con tus nuevos datos. Las citas que ya tenías confirmadas no cambian.';
+      }
       document.getElementById('thanks').hidden = false; window.scrollTo({ top: document.querySelector('main').offsetTop - 20, behavior: 'smooth' });
     }
     function fallo() {
       if (finalizado) return; limpiar();
       err.textContent = 'No hemos podido confirmar el envío. Inténtalo de nuevo o escríbenos a radiografiadetucante@gmail.com.';
-      err.hidden = false; btn.disabled = false; btn.textContent = 'Enviar mi solicitud →';
+      err.hidden = false; btn.disabled = false; btn.textContent = yaRegistrado ? 'Guardar cambios →' : 'Enviar mi solicitud →';
     }
     var ctl = new AbortController();
     var to = setTimeout(function () { ctl.abort(); fallo(); }, 20000);
@@ -738,6 +744,55 @@
     var ok = document.getElementById('gok');
     ok.textContent = 'Has entrado como ' + (datos.email || 'tu cuenta de Google') + '.';
     ok.hidden = false;
+    cargarMisDatos(resp.credential);
+  }
+
+  // ---- Si ya estaba registrado, rellenar el formulario con sus datos ----
+  var yaRegistrado = false;
+  function marcar(nombre, valor) {
+    var v = String(valor || '');
+    document.querySelectorAll('input[name="' + nombre + '"]').forEach(function (i) {
+      if (i.value === v) { i.checked = true; i.dispatchEvent(new Event('change')); }
+    });
+  }
+  function poner(id, valor) {
+    var el = document.getElementById(id);
+    if (el && valor) el.value = valor;
+  }
+  function cargarMisDatos(token) {
+    var aviso = document.getElementById('gprev');
+    aviso.textContent = 'Comprobando si ya estás registrado...';
+    aviso.hidden = false;
+    var cuerpo = new URLSearchParams({ accion: 'mis_datos', id_token: token });
+    fetch(document.getElementById('prepForm').action, { method: 'POST', body: cuerpo })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || !j.ok || !j.existe) { aviso.hidden = true; return; }
+        var d = j.datos || {};
+        yaRegistrado = true;
+        poner('nombre', d.nombre);
+        poner('telefono', d.telefono);
+        poner('provincia', d.provincia);
+        marcar('carrera', d.carrera);
+        marcar('experiencia', d.experiencia);
+        poner('temario', d.temario);
+        (d.materias || []).forEach(function (m) { marcar('materias', m); });
+        var finde = (d.disponibilidad || []).some(function (f) { return /^(Sábado|Domingo) /.test(f); });
+        marcar('fines_de_semana', finde ? 'Sí' : 'No');
+        (d.disponibilidad || []).forEach(function (f) { marcar('disponibilidad', f); });
+        poner('observaciones', d.observaciones);
+        marcar('forma_pago', d.forma_pago);
+        poner('bizum_telefono', d.bizum_telefono);
+        poner('iban', d.iban);
+        poner('titular', d.titular);
+        var versionActual = document.querySelector('input[name="version_condiciones"]').value;
+        if (d.version_condiciones && d.version_condiciones === versionActual) {
+          ['acepta_contrato', 'acepta_confid', 'acepta_datos'].forEach(function (id) { document.getElementById(id).checked = true; });
+        }
+        document.getElementById('submitBtn').textContent = 'Guardar cambios →';
+        aviso.innerHTML = '<strong>Ya estás registrado.</strong> Hemos cargado tus datos actuales: cambia solo lo que quieras y pulsa «Guardar cambios».';
+      })
+      .catch(function () { aviso.hidden = true; });
   }
   window.addEventListener('load', function () {
     if (!(window.google && google.accounts && google.accounts.id)) return;
