@@ -446,6 +446,15 @@
             <input type="text" id="provincia" name="provincia" placeholder="Ej: Valencia" required>
           </div>
         </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <p class="q">Sexo <span style="font-weight:normal;color:#8a7a55">(solo para atender la preferencia de algunos alumnos)</span></p>
+            <div class="chips">
+              <input type="radio" id="sexo-m" name="sexo" value="Mujer" required><label for="sexo-m">Mujer</label>
+              <input type="radio" id="sexo-h" name="sexo" value="Hombre"><label for="sexo-h">Hombre</label>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- 2. EXPERIENCIA -->
@@ -805,6 +814,7 @@
         poner('telefono', d.telefono);
         poner('provincia', d.provincia);
         marcar('carrera', d.carrera);
+        marcar('sexo', d.sexo);
         marcar('experiencia', d.experiencia);
         poner('temario', d.temario);
         (d.materias || []).forEach(function (m) { marcar('materias', m); });
