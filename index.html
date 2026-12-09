@@ -3,13 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Radiografía de tu Cante | Sesión de evaluación oral para judicatura</title>
-<meta name="description" content="Canta ante un preparador que no te conoce. Sesión de 30 minutos por videollamada para opositores a judicatura. Confidencial.">
+<title>Simulacro de examen oral de judicatura online | Radiografía de tu Cante</title>
+<meta name="description" content="Simulacro del examen oral de judicatura y fiscalía por videollamada: 30 minutos ante un juez o fiscal que no te conoce y valoración al terminar. 49 €. Confidencial.">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
-<meta name="theme-color" content="#0d0a06">
+<meta name="theme-color" content="#f4efe4">
 <link rel="canonical" href="https://radiografiadetucante.es/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Radiografía de tu Cante">
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://radiografiadetucante.es/">
 <meta property="og:title" content="Radiografía de tu Cante">
@@ -722,6 +723,10 @@
   }
 
   .field textarea { min-height: 96px; resize: vertical; }
+  .slots { display: grid; gap: 10px; margin-top: 6px; }
+  .slot-row { display: grid; grid-template-columns: 74px 1fr 1fr; gap: 10px; align-items: center; }
+  .slot-row .sl { font-size: 13px; color: #8a7d6c; }
+  @media (max-width: 480px) { .slot-row { grid-template-columns: 1fr 1fr; } .slot-row .sl { grid-column: 1 / -1; margin-bottom: -4px; } }
   .field input::placeholder, .field textarea::placeholder { color: #b3a794; }
 
   .group {
@@ -1001,6 +1006,81 @@
   .gauth-ok { font-weight: 600; margin: 0 !important; }
   [hidden] { display: none !important; }
 </style>
+<style id="despacho">
+  /* ===== DESPACHO: papel, tinta, azul marino y burdeos ===== */
+  :root{ --papel:#f4efe4; --papel2:#ebe4d3; --tinta:#1c1915; --tinta2:#4d463a; --navy:#1e2d55; --burdeos:#7a2230; --oro:#9a7b2a; --filete:rgba(28,25,21,.2); }
+  body{ background:var(--papel); color:var(--tinta); }
+  .nav.scrolled{ background:rgba(244,239,228,.96); border-bottom-color:var(--filete); }
+  .brand{ color:var(--navy); }
+  .progress{ background:var(--burdeos) !important; }
+  .btn-gold{ background:var(--navy); color:#fff; }
+  .btn-gold:hover{ background:var(--burdeos); }
+  .btn-ghost{ color:var(--navy); border-color:var(--navy); }
+  .btn-ghost:hover{ border-color:var(--burdeos); color:var(--burdeos); }
+  section.d-sec{ padding:72px 0; }
+  .d-sec + .d-sec{ border-top:1px solid var(--filete); }
+  .d-hero{ padding:150px 0 72px; }
+  .d-hero-grid{ display:grid; grid-template-columns:1.25fr .9fr; gap:56px; align-items:start; }
+  .d-membrete{ display:flex; align-items:center; gap:14px; padding-bottom:16px; margin-bottom:34px; border-bottom:3px double var(--navy); }
+  .d-membrete img{ width:56px; height:56px; object-fit:contain; }
+  .d-membrete span{ font-family:var(--serif); font-size:15px; letter-spacing:3px; text-transform:uppercase; color:var(--navy); font-weight:600; }
+  .d-hero h1{ font-family:var(--serif); font-weight:600; font-size:clamp(40px,5.4vw,66px); line-height:1.04; color:var(--navy); }
+  .d-hero h1 em{ color:var(--burdeos); font-weight:500; }
+  .d-lead{ margin-top:22px; font-family:var(--serif); font-size:clamp(21px,2.4vw,27px); line-height:1.35; color:var(--tinta); max-width:560px; }
+  .d-ctas{ display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
+  .d-fine{ margin-top:16px; font-size:14px; color:var(--tinta2); }
+  .d-fine b{ color:var(--burdeos); }
+  .d-ficha{ background:#fbf8f1; border:1px solid var(--filete); border-top:4px solid var(--burdeos); padding:26px 28px; }
+  .d-ficha h2{ font-family:var(--serif); font-size:15px; letter-spacing:3px; text-transform:uppercase; color:var(--burdeos); font-weight:700; margin-bottom:6px; }
+  .d-ficha dl{ display:grid; grid-template-columns:auto 1fr; }
+  .d-ficha dt, .d-ficha dd{ padding:11px 0; border-bottom:1px solid var(--filete); font-size:15px; }
+  .d-ficha dt{ font-weight:600; color:var(--navy); padding-right:18px; }
+  .d-ficha dd{ color:var(--tinta); }
+  .d-ficha dt:last-of-type, .d-ficha dd:last-of-type{ border-bottom:0; }
+  .d-num{ font-family:var(--serif); font-size:15px; letter-spacing:3px; text-transform:uppercase; color:var(--burdeos); font-weight:700; }
+  .d-sec h2.d-h2{ font-family:var(--serif); font-weight:600; font-size:clamp(30px,4vw,44px); line-height:1.1; color:var(--navy); margin-top:8px; }
+  .d-cita{ display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
+  .d-cita blockquote{ font-family:var(--serif); font-size:clamp(26px,3.2vw,38px); line-height:1.25; color:var(--navy); border-left:4px solid var(--burdeos); padding-left:24px; }
+  .d-cita blockquote small{ display:block; margin-top:14px; font-family:var(--sans); font-size:13px; letter-spacing:2px; text-transform:uppercase; color:var(--tinta2); }
+  .d-cita .video-col{ justify-self:end; }
+  .d-cita .video-alt{ color:var(--tinta2); } .d-cita .video-alt a{ color:var(--burdeos); }
+  .d-dos{ display:grid; grid-template-columns:1fr 1fr; gap:48px; margin-top:34px; }
+  .d-dos h3{ font-family:var(--serif); font-size:25px; color:var(--navy); font-weight:600; padding-top:16px; border-top:1px solid var(--navy); }
+  .d-dos p{ margin-top:10px; color:var(--tinta2); font-size:16.5px; }
+  .pasos{ list-style:none; counter-reset:p; margin-top:30px; border-top:1px solid var(--navy); }
+  .pasos li{ counter-increment:p; display:grid; grid-template-columns:64px 1fr; gap:6px 12px; padding:20px 0; border-bottom:1px solid var(--filete); }
+  .pasos li::before{ content:counter(p) "."; grid-row:span 2; font-family:var(--serif); font-size:28px; color:var(--burdeos); font-weight:600; line-height:1.1; }
+  .pasos h3{ font-family:var(--serif); font-size:22px; color:var(--navy); font-weight:600; }
+  .pasos p{ color:var(--tinta2); font-size:16px; }
+  .d-aviso{ margin-top:26px; font-family:var(--serif); font-style:italic; font-size:20px; color:var(--tinta); }
+  .qa{ border-bottom:1px solid var(--filete); }
+  .qas{ margin-top:30px; border-top:1px solid var(--navy); max-width:820px; }
+  .qa summary{ list-style:none; cursor:pointer; padding:20px 40px 20px 0; font-family:var(--serif); font-size:22px; font-weight:600; color:var(--navy); position:relative; }
+  .qa summary::-webkit-details-marker{ display:none; }
+  .qa summary::after{ content:'+'; position:absolute; right:6px; top:15px; font-size:30px; color:var(--burdeos); font-weight:400; }
+  .qa[open] summary::after{ content:'–'; }
+  .qa p{ padding:0 40px 22px 0; color:var(--tinta2); font-size:16.5px; line-height:1.65; }
+  .book{ background:#fbf8f2; border-top:1px solid var(--filete); }
+  .book .h2{ color:var(--navy); }
+  .cookie{ background:#fbf8f1; border:1px solid var(--filete); box-shadow:0 12px 36px rgba(28,25,21,.22); }
+  .cookie p{ color:var(--tinta); } .cookie a{ color:var(--burdeos); }
+  .price .amount{ color:var(--navy); } .group legend, .group-title{ color:var(--navy); }
+  .chips input:checked + label, .check input:checked{ background:var(--navy); border-color:var(--navy); color:#fff; } .check input:checked::after{ color:#fff; }
+  .book-contact a, .check a, .launch-note{ color:var(--burdeos); }
+  .tutors{ background:var(--navy); border-top:0; }
+  .tutors h2{ color:#fff; } .tutors p{ color:#c9d0e4; }
+  .tutors .btn-gold{ background:#f4efe4; color:var(--navy); } .tutors .btn-gold:hover{ background:#fff; }
+  footer{ background:#141d38; }
+  @media (max-width:860px){
+    .d-hero{ padding:112px 0 48px; } .d-hero-grid, .d-cita, .d-dos{ grid-template-columns:1fr; gap:32px; }
+    .d-cita .video-col{ justify-self:center; margin-bottom:28px; }
+    .d-membrete{ margin-bottom:24px; } .d-membrete img{ width:44px; height:44px; } .d-membrete span{ font-size:12px; letter-spacing:2px; }
+    section.d-sec{ padding:52px 0; }
+    .pasos li{ grid-template-columns:48px 1fr; } .qa summary{ font-size:20px; }
+  }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Radiografía de tu Cante", "serviceType": "Simulacro de examen oral de judicatura y fiscalía por videollamada", "provider": {"@type": "Organization", "name": "Jueces y Fiscales", "url": "https://www.juecesyfiscales.es"}, "areaServed": "ES", "url": "https://radiografiadetucante.es/", "offers": {"@type": "Offer", "price": "49", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿En qué consiste la sesión?", "acceptedAnswer": {"@type": "Answer", "text": "Cantas un tema de tu temario por videollamada, 30 minutos, ante un juez o un fiscal que no te ha oído nunca. Al terminar te dice qué haces bien y qué debes corregir. Es el ensayo más parecido al examen oral que puedes hacer antes del día real."}}, {"@type": "Question", "name": "¿Quién me escucha?", "acceptedAnswer": {"@type": "Answer", "text": "Un preparador que es juez o fiscal, según lo que elijas. Nunca es tu preparador habitual: la gracia está en que no te conozca. Si quieres, también puedes pedir que sea de fuera de tu provincia."}}, {"@type": "Question", "name": "¿Elijo yo el tema?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Indicas la materia y el tema que quieres cantar. Si lo prefieres, indicas varios y que sea el preparador quien decida cuál te pide."}}, {"@type": "Question", "name": "¿Cómo pido día y hora?", "acceptedAnswer": {"@type": "Answer", "text": "En el formulario propones hasta tres franjas (día y hora). Buscamos un preparador que pueda en alguna de ellas y, cuando lo confirma, recibes por correo el enlace de la videollamada con un botón para añadirla a tu calendario."}}, {"@type": "Question", "name": "¿Cuánto cuesta y cómo se paga?", "acceptedAnswer": {"@type": "Answer", "text": "49 € la sesión (precio de lanzamiento). Se paga directamente al preparador; en el correo de confirmación te llegan los datos para hacerlo."}}, {"@type": "Question", "name": "¿Hay que instalar algo?", "acceptedAnswer": {"@type": "Answer", "text": "No. Te conectas con un clic desde el ordenador o el móvil, a la hora acordada."}}, {"@type": "Question", "name": "¿Se enterará mi preparador de que he hecho una Radiografía?", "acceptedAnswer": {"@type": "Answer", "text": "No, salvo que tú se lo cuentes. El preparador que te escucha solo recibe tu nombre y tu correo para la sesión."}}, {"@type": "Question", "name": "¿Sustituye a mi preparador?", "acceptedAnswer": {"@type": "Answer", "text": "No, lo complementa. Con el tiempo, algunas cosas dejan de verse o de decirse; un oído nuevo las detecta. Y cantar ante quien no te conoce se entrena: cuantas más veces, menos impone."}}, {"@type": "Question", "name": "¿Puedo repetir?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Después de la primera sesión puedes pasarte a la Radiografía mensual, a precio especial, con un preparador distinto cada vez o repitiendo con uno que ya conozcas para que siga tu evolución."}}, {"@type": "Question", "name": "¿Quién está detrás de este servicio?", "acceptedAnswer": {"@type": "Answer", "text": "Radiografía de tu Cante es un servicio de Jueces y Fiscales. Puedes escribirnos o llamarnos al 640 863 719 (de lunes a viernes, de 9 a 14 y de 15 a 19 h) o a info@radiografiadetucante.es."}}]}]}</script>
+
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
@@ -1015,113 +1095,96 @@
   </div>
 </header>
 
+<main>
 <!-- PORTADA -->
-<section class="hero">
+<section class="d-sec d-hero">
   <div class="wrap">
-    <div class="crest in d1">
-      <img src="sello.png" alt="" onerror="this.src='logo.png'">
-      <h1>Radiografía de tu <span class="cante">Cante</span></h1>
-      <div class="rule"></div>
-    </div>
-    <p class="question in d3">¿Sabes realmente cómo suenas ante un tribunal?</p>
-    <div class="in d5">
-      <p class="contrast-head">Tu preparador te conoce. El tribunal, no.</p>
-      <p class="what"><b>Te proponemos un simulacro del examen oral.</b> Cantas tu tema por videollamada ante un juez o fiscal preparador que no te conoce y, al terminar, te dice qué haces bien y qué debes corregir.</p>
-      <ul class="perks">
-        <li class="hl"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M4 7h16M7 7l-3 7a3 3 0 0 0 6 0L7 7zM17 7l-3 7a3 3 0 0 0 6 0l-3-7z"/></svg><b>Juez o fiscal, lo que elijas</b><span>Y escoges un tema, o varios para que él decida entre ellos.</span></li>
-        <li><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><b>Sin registros</b><span>Solo rellena el formulario de esta web con tus preferencias.</span></li>
-        <li><svg viewBox="0 0 24 24"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M6 18h6M9 14v4"/><rect x="17" y="8" width="5" height="11" rx="1.2"/></svg><b>30 minutos de videollamada</b><span>Con ordenador o móvil, lo que quieras.</span></li>
-        <li><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><b>Te enviamos el enlace</b><span>Al e-mail que nos digas. Llegado el día, te conectas con un clic.</span></li>
-      </ul>
-    </div>
-    <div class="in d6">
-      <div class="hero-ctas">
-        <a href="#reservar" class="btn btn-gold">Solicitar mi sesión con un preparador</a>
-        <a href="#testimonio" class="btn btn-ghost" id="watchBtn"><span class="play"></span>Ver testimonio</a>
+    <div class="d-membrete"><img src="sello.png" alt="Sello de Radiografía de tu Cante" onerror="this.src='logo.png'"><span>Simulacro del examen oral · Judicatura y Fiscalía</span></div>
+    <div class="d-hero-grid">
+      <div>
+        <h1>Radiografía de tu <em>Cante</em></h1>
+        <p class="d-lead">Canta tu tema ante un juez o un fiscal que no te conoce y sal con un diagnóstico claro: qué funciona y qué hay que corregir.</p>
+        <div class="d-ctas">
+          <a href="#reservar" class="btn btn-gold">Solicitar mi sesión</a>
+          <a href="#testimonio" class="btn btn-ghost" id="watchBtn"><span class="play"></span>Ver testimonio</a>
+        </div>
+        <p class="d-fine"><b>49&nbsp;€</b> por sesión (precio de lanzamiento) · 30 minutos por videollamada · Confidencial</p>
       </div>
-      <p class="facts"><span class="f-long">Sesión suelta de 30 minutos por videollamada</span><span class="f-short">30 minutos por videollamada</span> · <b>49&nbsp;€</b> <span class="f-launch">(precio de lanzamiento)</span> · Confidencial</p>
+      <aside class="d-ficha" aria-label="Ficha de la sesión">
+        <h2>Ficha de la sesión</h2>
+        <dl>
+          <dt>Quién escucha</dt><dd>Un juez o un fiscal, a tu elección</dd>
+          <dt>Qué cantas</dt><dd>Tu materia y tu tema (o varios, y decide él)</dd>
+          <dt>Duración</dt><dd>30 minutos</dd>
+          <dt>Formato</dt><dd>Videollamada, desde ordenador o móvil</dd>
+          <dt>Al terminar</dt><dd>Valoración oral: aciertos y correcciones</dd>
+          <dt>Confidencial</dt><dd>Tu preparador habitual no se entera</dd>
+        </dl>
+      </aside>
     </div>
   </div>
 </section>
 
-<!-- SUPREMO Y TESTIMONIO -->
-<section class="supremo-sec" id="testimonio">
-  <div class="wrap duo">
-    <div class="supremo">
-      <p>Lo más parecido al examen del Supremo,</p>
-      <p>pero con margen para corregir tus errores antes del gran día.</p>
-    </div>
+<!-- CITA Y TESTIMONIO -->
+<section class="d-sec" id="testimonio">
+  <div class="wrap d-cita">
+    <blockquote>Lo más parecido al examen del Supremo, pero con margen para corregir tus errores antes del gran día.</blockquote>
     <div class="video-col">
       <div class="video-frame" id="videoWrapper">
-      <a href="https://www.youtube.com/watch?v=D63Z0Z4BJNY" target="_blank" rel="noopener" class="video-play" id="videoPlay" aria-label="Reproducir el testimonio">
-        <span class="disc"></span>
-        <span class="t">Cristina nos cuenta su experiencia</span>
-        <span class="s">27 segundos</span>
-      </a>
-    </div>
-    <p class="video-alt">¿No se reproduce? <a href="https://www.youtube.com/watch?v=D63Z0Z4BJNY" target="_blank" rel="noopener">Ver el vídeo en YouTube</a></p>
-    </div>
-  </div>
-</section>
-
-<!-- POR QUÉ -->
-<section class="why">
-  <div class="wrap why-grid">
-    <div>
-      <h2 class="h2">No sustituye a tu preparador. Lo potencia.</h2>
-    </div>
-    <div class="why-item">
-      <h3>Hay cosas que la costumbre no deja ver</h3>
-      <p>Tu preparador te ayuda cada semana. Pero con el tiempo, algunas cosas dejan de verse, o de decirse. Un oído nuevo las detecta.</p>
-    </div>
-    <div class="why-item">
-      <h3>Los nervios se entrenan</h3>
-      <p>Cantar ante alguien que no te ha oído nunca impone. Se supera viviéndolo, y cuantas más veces, mejor.</p>
+        <a href="https://www.youtube.com/watch?v=D63Z0Z4BJNY" target="_blank" rel="noopener" class="video-play" id="videoPlay" aria-label="Reproducir el testimonio">
+          <span class="disc"></span>
+          <span class="t">Cristina nos cuenta su experiencia</span>
+          <span class="s">27 segundos</span>
+        </a>
+      </div>
+      <p class="video-alt">¿No se reproduce? <a href="https://www.youtube.com/watch?v=D63Z0Z4BJNY" target="_blank" rel="noopener">Ver el vídeo en YouTube</a></p>
     </div>
   </div>
 </section>
 
-<!-- CÓMO FUNCIONA -->
-<section class="how">
+<!-- PARA QUÉ SIRVE -->
+<section class="d-sec">
   <div class="wrap">
-    <h2 class="h2">Así funciona</h2>
-    <p class="how-sub">Tú solo rellenas un formulario con tus preferencias y te conectas. <b>Todo lo demás lo hacemos nosotros.</b></p>
-    <ol class="steps">
-      <li class="step">
-        <span class="n">1</span>
-        <h3>Rellenas el formulario</h3>
-        <p>Entras con tu cuenta de Google y nos cuentas tus preferencias. Un minuto.</p>
-      </li>
-      <li class="step key">
-        <span class="n">2</span>
-        <h3>Eliges qué cantar</h3>
-        <p><b>Tú decides materia y tema.</b> O eliges varios, si quieres que sea el preparador quien elija uno de entre esos.</p>
-      </li>
-      <li class="step">
-        <span class="n">3</span>
-        <h3>Buscamos tu preparador</h3>
-        <p>Juez o fiscal. Nunca el tuyo habitual y, si quieres, de fuera de tu provincia.</p>
-      </li>
-      <li class="step">
-        <span class="n">4</span>
-        <h3>Cuadramos las agendas</h3>
-        <p>Te proponemos horarios con 3 días de margen. Tú solo eliges y le pagas antes de la sesión.</p>
-      </li>
-      <li class="step">
-        <span class="n">5</span>
-        <h3>Te enviamos el enlace</h3>
-        <p>Por email, con recordatorio. Un clic a la hora acordada, sin instalar nada.</p>
-      </li>
-      <li class="step">
-        <span class="n">6</span>
-        <h3>Cantas y recibes tu veredicto</h3>
-        <p>Qué haces bien, qué corregir y dónde estás.</p>
-      </li>
+    <span class="d-num">I.</span>
+    <h2 class="d-h2">No sustituye a tu preparador. Lo complementa.</h2>
+    <div class="d-dos">
+      <div><h3>Hay cosas que la costumbre no deja ver</h3><p>Tu preparador te ayuda cada semana, pero con el tiempo algunas cosas dejan de verse o de decirse. Un oído nuevo las detecta.</p></div>
+      <div><h3>Los nervios se entrenan</h3><p>Cantar ante alguien que no te ha oído nunca impone. Se supera viviéndolo, y cuantas más veces, mejor.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO SE DESARROLLA -->
+<section class="d-sec">
+  <div class="wrap">
+    <span class="d-num">II.</span>
+    <h2 class="d-h2">Cómo se desarrolla</h2>
+    <ol class="pasos">
+      <li><h3>Rellenas el formulario</h3><p>Entras con tu cuenta de Google, indicas materia y tema, y propones hasta tres franjas de día y hora. Un minuto.</p></li>
+      <li><h3>Buscamos tu preparador</h3><p>Juez o fiscal, nunca el tuyo habitual. Preguntamos a uno que pueda en alguna de tus franjas.</p></li>
+      <li><h3>Recibes el enlace</h3><p>En cuanto el preparador confirma, te llega por correo el enlace de la videollamada. Un clic a la hora acordada, sin instalar nada.</p></li>
+      <li><h3>Cantas y recibes tu valoración</h3><p>Qué haces bien, qué corregir y dónde estás.</p></li>
     </ol>
-    <p class="how-note">Nadie más sabrá que has hecho tu Radiografía, salvo que tú decidas contarlo.</p>
-    <div class="monthly-note">
-      <p class="mn-q">¿Te ha gustado?</p>
-      <p>Después de tu sesión puedes pasarte a la <strong>Radiografía mensual</strong>, a precio especial. Con un preparador distinto cada vez, o repitiendo con uno que ya conozcas para que siga tu evolución. Tú eliges.</p>
+    <p class="d-aviso">Nadie más sabrá que has hecho tu Radiografía, salvo que tú decidas contarlo.</p>
+  </div>
+</section>
+
+<!-- PREGUNTAS FRECUENTES -->
+<section class="d-sec" id="preguntas">
+  <div class="wrap">
+    <span class="d-num">III.</span>
+    <h2 class="d-h2">Preguntas frecuentes</h2>
+    <div class="qas">
+<details class="qa"><summary>¿En qué consiste la sesión?</summary><p>Cantas un tema de tu temario por videollamada, 30 minutos, ante un juez o un fiscal que no te ha oído nunca. Al terminar te dice qué haces bien y qué debes corregir. Es el ensayo más parecido al examen oral que puedes hacer antes del día real.</p></details>
+<details class="qa"><summary>¿Quién me escucha?</summary><p>Un preparador que es juez o fiscal, según lo que elijas. Nunca es tu preparador habitual: la gracia está en que no te conozca. Si quieres, también puedes pedir que sea de fuera de tu provincia.</p></details>
+<details class="qa"><summary>¿Elijo yo el tema?</summary><p>Sí. Indicas la materia y el tema que quieres cantar. Si lo prefieres, indicas varios y que sea el preparador quien decida cuál te pide.</p></details>
+<details class="qa"><summary>¿Cómo pido día y hora?</summary><p>En el formulario propones hasta tres franjas (día y hora). Buscamos un preparador que pueda en alguna de ellas y, cuando lo confirma, recibes por correo el enlace de la videollamada con un botón para añadirla a tu calendario.</p></details>
+<details class="qa"><summary>¿Cuánto cuesta y cómo se paga?</summary><p>49 € la sesión (precio de lanzamiento). Se paga directamente al preparador; en el correo de confirmación te llegan los datos para hacerlo.</p></details>
+<details class="qa"><summary>¿Hay que instalar algo?</summary><p>No. Te conectas con un clic desde el ordenador o el móvil, a la hora acordada.</p></details>
+<details class="qa"><summary>¿Se enterará mi preparador de que he hecho una Radiografía?</summary><p>No, salvo que tú se lo cuentes. El preparador que te escucha solo recibe tu nombre y tu correo para la sesión.</p></details>
+<details class="qa"><summary>¿Sustituye a mi preparador?</summary><p>No, lo complementa. Con el tiempo, algunas cosas dejan de verse o de decirse; un oído nuevo las detecta. Y cantar ante quien no te conoce se entrena: cuantas más veces, menos impone.</p></details>
+<details class="qa"><summary>¿Puedo repetir?</summary><p>Sí. Después de la primera sesión puedes pasarte a la Radiografía mensual, a precio especial, con un preparador distinto cada vez o repitiendo con uno que ya conozcas para que siga tu evolución.</p></details>
+<details class="qa"><summary>¿Quién está detrás de este servicio?</summary><p>Radiografía de tu Cante es un servicio de Jueces y Fiscales. Puedes escribirnos o llamarnos al 640 863 719 (de lunes a viernes, de 9 a 14 y de 15 a 19 h) o a info@radiografiadetucante.es.</p></details>
     </div>
   </div>
 </section>
@@ -1130,8 +1193,9 @@
 <section class="book" id="reservar">
   <div class="wrap book-grid">
     <aside class="book-aside">
+      <span class="d-num">IV.</span>
       <h2 class="h2">Solicita tu sesión</h2>
-      <p class="lede">Te contactamos en menos de 24 horas para proponerte preparador. Sin compromiso hasta que confirmes.</p>
+      <p class="lede">Propón hasta tres franjas y te confirmamos preparador por correo. Sin compromiso hasta que confirmes.</p>
       <div class="price">
         <span class="amount">49 €</span>
         <span class="per">por sesión<br>30 minutos por videollamada</span>
@@ -1237,6 +1301,16 @@
 
         </div>
 
+        <div class="field" id="franjasBox">
+          <label>¿Cuándo te vendría bien? <span class="opt">(elige de 1 a 3 opciones)</span></label>
+          <p class="hint" style="margin:4px 0 8px">Sesión de 30 minutos, hora peninsular de España. Tu preparador confirmará una de ellas y te enviaremos el enlace de la videollamada por correo.</p>
+          <div class="slots">
+            <div class="slot-row"><span class="sl">Opción 1</span><input type="date" name="franja1_fecha" class="fdate" aria-label="Fecha de la opción 1"><select name="franja1_hora" class="fhour" aria-label="Hora de la opción 1"><option value="">Hora</option></select></div>
+            <div class="slot-row"><span class="sl">Opción 2</span><input type="date" name="franja2_fecha" class="fdate" aria-label="Fecha de la opción 2"><select name="franja2_hora" class="fhour" aria-label="Hora de la opción 2"><option value="">Hora</option></select></div>
+            <div class="slot-row"><span class="sl">Opción 3</span><input type="date" name="franja3_fecha" class="fdate" aria-label="Fecha de la opción 3"><select name="franja3_hora" class="fhour" aria-label="Hora de la opción 3"><option value="">Hora</option></select></div>
+          </div>
+        </div>
+
         <div class="field">
           <label for="mensaje">¿Qué esperas de la sesión? <span class="opt">(opcional)</span></label>
           <textarea id="mensaje" name="mensaje"></textarea>
@@ -1255,12 +1329,12 @@
 
         <button type="submit" class="btn btn-gold submit" id="submitBtn">Enviar mi solicitud</button>
         <p class="form-error" id="formError" hidden></p>
-        <p class="form-note">Confidencial. Te contactamos en menos de 24 horas. Te escribiremos por email: revisa también la carpeta de <strong>spam</strong>.</p>
+        <p class="form-note">Confidencial. Te confirmamos el preparador por correo; revisa también la carpeta de <strong>spam</strong>.</p>
       </form>
 
       <div class="thanks" id="formThanks" hidden>
         <h3>Solicitud enviada</h3>
-        <p>Gracias. Te contactaremos en menos de 24 horas para proponerte preparador.</p>
+        <p>Gracias. Buscamos preparador para tus franjas y te escribiremos por correo en cuanto lo confirme.</p>
         <p>Si no ves nuestro correo en la bandeja de entrada, búscalo en <strong>spam</strong> o <strong>promociones</strong>.</p>
       </div>
     </div>
@@ -1277,6 +1351,8 @@
     <a href="preparadores.html" class="btn btn-gold">Unirme como preparador</a>
   </div>
 </section>
+
+</main>
 
 <!-- PIE -->
 <footer>
@@ -1398,6 +1474,23 @@
     setTimeout(playVideo, 500);
   });
 
+  // Franjas propuestas por el alumno: fecha + hora (L-V 15-22h, fin de semana 9-21h)
+  (function () {
+    var hoy = new Date(); var min = new Date(hoy.getTime() + 2 * 86400000); var max = new Date(hoy.getTime() + 28 * 86400000);
+    function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+    document.querySelectorAll('.slot-row').forEach(function (row) {
+      var f = row.querySelector('.fdate'), h = row.querySelector('.fhour');
+      f.min = iso(min); f.max = iso(max);
+      f.addEventListener('change', function () {
+        var prev = h.value; h.innerHTML = '<option value="">Hora</option>';
+        if (!f.value) return;
+        var dia = new Date(f.value + 'T12:00:00').getDay(); var finde = (dia === 0 || dia === 6);
+        for (var x = finde ? 9 : 15; x <= (finde ? 21 : 22); x++) { var o = document.createElement('option'); o.value = x + ':00'; o.textContent = x + ':00'; h.appendChild(o); }
+        if (prev) h.value = prev;
+      });
+    });
+  })();
+
   // Envío del formulario sin salir de la web
   var form = document.getElementById('solicitudForm');
   form.addEventListener('submit', function(e) {
@@ -1413,6 +1506,17 @@
       return;
     }
     var err = document.getElementById('formError');
+    var nFr = 0, frMal = false;
+    for (var k = 1; k <= 3; k++) {
+      var fd = form.elements['franja' + k + '_fecha'].value, fh = form.elements['franja' + k + '_hora'].value;
+      if (fd && fh) nFr++; else if (fd || fh) frMal = true;
+    }
+    if (frMal || nFr === 0) {
+      err.textContent = frMal ? 'En cada opción indica la fecha y también la hora.' : 'Elige al menos una fecha y hora para tu sesión.';
+      err.hidden = false;
+      document.getElementById('franjasBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
     var hayMateria = form.querySelectorAll('input[name="materias"]:checked').length > 0;
     if (!hayMateria) {
       err.textContent = 'Marca al menos una materia.';
