@@ -1878,7 +1878,14 @@
   document.querySelectorAll('a[data-producto="simulacro"]').forEach(function (a) {
     a.addEventListener('click', function () { radSim.checked = true; aplicar(); });
   });
+  try {
+    if (new URLSearchParams(location.search).get('producto') === 'simulacro') { radSim.checked = true; }
+  } catch (e) {}
   aplicar();
+  if (radSim.checked && location.hash === '#reservar') {
+    var dest = document.getElementById('reservar');
+    if (dest) setTimeout(function () { dest.scrollIntoView(); }, 50);
+  }
 })();
 </script>
 
