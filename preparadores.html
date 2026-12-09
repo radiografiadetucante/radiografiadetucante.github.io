@@ -554,10 +554,6 @@
         <input type="hidden" name="fecha_aceptacion" id="fechaAceptacion" value="">
 
         <div class="consent">
-          <input type="checkbox" id="acepta_contrato" name="acepta_condiciones_colaboracion" value="Sí" required>
-          <label for="acepta_contrato">He leído y acepto las <a href="condiciones-preparadores.html#colaboracion" target="_blank">condiciones de colaboración</a>. <em class="req">(Obligatorio)</em></label>
-        </div>
-        <div class="consent">
           <input type="checkbox" id="acepta_confid" name="acepta_confidencialidad" value="Sí" required>
           <label for="acepta_confid">Me comprometo a cumplir el <a href="condiciones-preparadores.html#confidencialidad" target="_blank">compromiso de confidencialidad</a> sobre la identidad de los opositores y el contenido de las sesiones. <em class="req">(Obligatorio)</em></label>
         </div>
@@ -828,7 +824,7 @@
         poner('titular', d.titular);
         var versionActual = document.querySelector('input[name="version_condiciones"]').value;
         if (d.version_condiciones && d.version_condiciones === versionActual) {
-          ['acepta_contrato', 'acepta_confid', 'acepta_datos'].forEach(function (id) { document.getElementById(id).checked = true; });
+          ['acepta_confid', 'acepta_datos'].forEach(function (id) { document.getElementById(id).checked = true; });
         }
         document.getElementById('submitBtn').textContent = 'Guardar cambios →';
         aviso.innerHTML = '<strong>Ya estás registrado.</strong> Hemos cargado tus datos actuales: cambia solo lo que quieras y pulsa «Guardar cambios».';
