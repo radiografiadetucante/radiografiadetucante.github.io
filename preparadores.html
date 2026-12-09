@@ -423,15 +423,9 @@
           <label class="field" for="nombre">Nombre y apellidos</label>
           <input type="text" id="nombre" name="nombre" required>
         </div>
-        <div class="form-grid">
-          <div class="form-group">
-            <label class="field" for="email">Email</label>
-            <input type="email" id="email" name="email" required>
-          </div>
-          <div class="form-group">
-            <label class="field" for="telefono">Teléfono</label>
-            <input type="tel" id="telefono" name="telefono" required>
-          </div>
+        <div class="form-group">
+          <label class="field" for="email">Email</label>
+          <input type="email" id="email" name="email" required>
         </div>
         <div class="form-grid">
           <div class="form-group">
@@ -773,7 +767,7 @@
     var ok = document.getElementById('gok');
     ok.textContent = 'Has entrado como ' + (datos.email || 'tu cuenta de Google') + '.';
     ok.hidden = false;
-    var tel = document.getElementById('telefono');
+    var tel = document.getElementById('provincia');
     if (!esperandoEnvio && !(restaurado && tel && tel.value)) cargarMisDatos(resp.credential);
     if (esperandoEnvio) {
       esperandoEnvio = false;
@@ -807,7 +801,6 @@
         var d = j.datos || {};
         yaRegistrado = true;
         poner('nombre', d.nombre);
-        poner('telefono', d.telefono);
         poner('provincia', d.provincia);
         marcar('carrera', d.carrera);
         marcar('sexo', d.sexo);
