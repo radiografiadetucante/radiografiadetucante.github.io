@@ -1182,6 +1182,19 @@
   .d-precio em{ display:block; margin-top:6px; font-style:normal; font-weight:700; letter-spacing:1.4px; color:var(--oro2); }
   .d-precio .btn{ margin-top:10px; background:var(--oro); color:#0d0a06; } .d-precio .btn:hover{ background:var(--oro2); }
 </style>
+
+<style id="btns">
+  .d-precio-btns{ display:flex; flex-wrap:wrap; gap:12px; width:100%; margin-top:10px; }
+  .d-precio-btns .btn{ margin-top:0; }
+  .d-precio .btn-ghost{ color:#f5efe4; border-color:rgba(245,239,228,.55); background:transparent; } .d-precio .btn-ghost:hover{ color:var(--oro2); border-color:var(--oro2); }
+</style>
+
+<style id="final1">
+  .progress{ display:none !important; }
+  .d-pasos-btns{ display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+  .d-pasos-btns .btn-gold{ background:var(--navy); color:#fff; } .d-pasos-btns .btn-gold:hover{ background:var(--burdeos); }
+  .d-pasos-btns .btn-ghost{ color:var(--navy); border-color:var(--navy); background:transparent; } .d-pasos-btns .btn-ghost:hover{ color:var(--burdeos); border-color:var(--burdeos); }
+</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Radiografía de tu Cante", "serviceType": "Simulacro de examen oral de judicatura y fiscalía por videollamada", "provider": {"@type": "Organization", "name": "Jueces y Fiscales", "url": "https://www.juecesyfiscales.es"}, "areaServed": "ES", "url": "https://radiografiadetucante.es/", "offers": {"@type": "Offer", "price": "49", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿En qué consiste la sesión?", "acceptedAnswer": {"@type": "Answer", "text": "Cantas un tema de tu temario por videollamada, 30 minutos, ante un magistrado, juez o fiscal que no te ha oído nunca. Al terminar te dice qué haces bien y qué debes corregir. Es el ensayo más parecido al examen oral que puedes hacer antes del día real."}}, {"@type": "Question", "name": "¿Quién me escucha?", "acceptedAnswer": {"@type": "Answer", "text": "Un preparador que es magistrado, juez o fiscal, según lo que elijas. Nunca es tu preparador habitual: la gracia está en que no te conozca. Si quieres, también puedes pedir que sea de fuera de tu provincia."}}, {"@type": "Question", "name": "¿Elijo yo el tema?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Indicas la materia y el tema que quieres cantar. Si lo prefieres, le dices varios para que escoja él."}}, {"@type": "Question", "name": "¿Cómo pido día y hora?", "acceptedAnswer": {"@type": "Answer", "text": "En el formulario propones hasta tres franjas (día y hora). Buscamos un preparador que pueda en alguna de ellas y, cuando lo confirma, recibes por correo el enlace de la videollamada con un botón para añadirla a tu calendario."}}, {"@type": "Question", "name": "¿Cuánto cuesta y cómo se paga?", "acceptedAnswer": {"@type": "Answer", "text": "49 € la sesión (precio de lanzamiento). Se paga directamente al preparador; en el correo de confirmación te llegan los datos para hacerlo."}}, {"@type": "Question", "name": "¿Sabré quién es el preparador antes de pagar?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Cuando el preparador confirma, recibes su nombre antes de hacer el pago. Si prefieres otra opción, puedes pedirla."}}, {"@type": "Question", "name": "¿Se graba la sesión?", "acceptedAnswer": {"@type": "Answer", "text": "No. Es una videollamada en directo con una persona real, un preparador que es magistrado, juez o fiscal, y no se graba ni la imagen ni el sonido."}}, {"@type": "Question", "name": "¿Hay que instalar algo?", "acceptedAnswer": {"@type": "Answer", "text": "No. Te conectas con un clic desde el ordenador o el móvil, a la hora acordada."}}, {"@type": "Question", "name": "¿Se enterará mi preparador de que he hecho una Radiografía?", "acceptedAnswer": {"@type": "Answer", "text": "No, salvo que tú se lo cuentes. El preparador que te escucha solo recibe tu nombre y tu correo para la sesión."}}, {"@type": "Question", "name": "¿Sustituye a mi preparador?", "acceptedAnswer": {"@type": "Answer", "text": "No, lo complementa. Con el tiempo, algunas cosas dejan de verse o de decirse; un oído nuevo las detecta. Y cantar ante quien no te conoce se entrena: cuantas más veces, menos impone."}}, {"@type": "Question", "name": "¿Puedo repetir?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Después de la primera sesión puedes pasarte a la Radiografía mensual, a precio especial, con un preparador distinto cada vez o repitiendo con uno que ya conozcas para que siga tu evolución."}}, {"@type": "Question", "name": "¿Quién está detrás de este servicio?", "acceptedAnswer": {"@type": "Answer", "text": "Radiografía de tu Cante es un servicio de Jueces y Fiscales. Puedes escribirnos o llamarnos al 640 863 719 (de lunes a viernes, de 9 a 14 y de 15 a 19 h) o a info@radiografiadetucante.es."}}]}]}</script>
 
 <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -1206,10 +1219,9 @@
     <div class="d-hero-grid">
       <div>
         <h1>Radiografía de tu <em>Cante</em></h1>
-        <p class="d-lead">Canta tu tema ante un magistrado, juez o fiscal que no te conoce y sal con un diagnóstico claro: qué funciona y qué hay que corregir.</p>
+        <p class="d-lead">Descubre cómo te escuchará el tribunal. Canta un tema ante un magistrado, juez o fiscal de verdad, por videollamada. Te dirá qué haces bien y qué tienes que pulir.</p>
         <div class="d-ctas">
           <a href="#reservar" class="btn btn-gold">Solicitar mi sesión</a>
-          <a href="#testimonio" class="btn btn-ghost" id="watchBtn"><span class="play"></span>Ver testimonio</a>
         </div>
         <p class="d-fine"><b>49&nbsp;€</b> por sesión (precio de lanzamiento), que abonas directamente al preparador · 30 minutos · Confidencial</p>
       </div>
@@ -1258,12 +1270,13 @@
   <div class="d-banda"><div class="wrap"><h2 class="d-h2">Cómo se desarrolla</h2></div></div>
   <div class="wrap">
     <ol class="pasos">
-      <li><h3><span class="paso-n">Paso 1:</span> Rellenas el formulario</h3><p>Entras con tu cuenta de Google, indicas materia y tema, y propones hasta tres franjas de día y hora. Un minuto.</p></li>
-      <li><h3><span class="paso-n">Paso 2:</span> Buscamos tu preparador</h3><p>Juez o fiscal, nunca el tuyo habitual. Preguntamos a uno que pueda en alguna de tus franjas.</p></li>
+      <li><h3><span class="paso-n">Paso 1:</span> Rellenas el formulario</h3><p>Tardas un minuto. Entras con tu cuenta de Google, indicas materia y tema, y propones hasta tres franjas de día y hora.</p></li>
+      <li><h3><span class="paso-n">Paso 2:</span> Buscamos tu preparador</h3><p>Magistrado, juez o fiscal, nunca el tuyo habitual. Preguntamos a uno que pueda en alguna de tus franjas.</p></li>
       <li><h3><span class="paso-n">Paso 3:</span> Recibes el enlace</h3><p>En cuanto el preparador confirma, te llega por correo su nombre y el enlace de la videollamada. Sabrás quién es antes de pagar y, si prefieres otra opción, puedes pedirla.</p></li>
       <li><h3><span class="paso-n">Paso 4:</span> Cantas y recibes tu valoración</h3><p>Qué haces bien, qué corregir y dónde estás.</p></li>
     </ol>
     <p class="d-aviso">Nadie más sabrá que has hecho tu Radiografía, salvo que tú decidas contarlo.</p>
+    <div class="d-pasos-btns"><a href="#reservar" class="btn btn-gold">Solicitar mi sesión</a><a href="#testimonio" class="btn btn-ghost dark" id="watchBtn"><span class="play"></span>Ver testimonio</a></div>
   </div>
 </section>
 
