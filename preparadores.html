@@ -523,6 +523,17 @@
         <p class="form-error" id="availError" hidden>Marca al menos una franja de disponibilidad.</p>
       </div>
 
+      <!-- 4b. SIMULACROS COMPLETOS -->
+      <div class="block">
+        <h2 class="block-title">Simulacros completos</h2>
+        <p class="q">Además de la sesión de 30 minutos, ofrecemos un simulacro completo: cinco temas en una hora, con 15 minutos antes y 15 después (1 hora y media en total). ¿Quieres hacerlos también?</p>
+        <div class="chips">
+          <input type="radio" id="sim-si" name="simulacros" value="Sí"><label for="sim-si">Sí</label>
+          <input type="radio" id="sim-no" name="simulacros" value="No" checked><label for="sim-no">No</label>
+        </div>
+        <p class="q" style="margin-top:10px;font-size:13px;opacity:.8">Solo te los propondremos en las horas en las que tengas libres dos franjas seguidas. Puedes cambiarlo cuando quieras volviendo a rellenar este formulario.</p>
+      </div>
+
       <!-- 5. COBRO -->
       <div class="block">
         <h2 class="block-title">Cobro de las sesiones</h2>
@@ -820,6 +831,7 @@
         var finde = (d.disponibilidad || []).some(function (f) { return /^(Sábado|Domingo) /.test(f); });
         marcar('fines_de_semana', finde ? 'Sí' : 'No');
         (d.disponibilidad || []).forEach(function (f) { marcar('disponibilidad', f); });
+        marcar('simulacros', d.simulacros || 'No');
         poner('observaciones', d.observaciones);
         marcar('forma_pago', d.forma_pago);
         poner('bizum_telefono', d.bizum_telefono);
