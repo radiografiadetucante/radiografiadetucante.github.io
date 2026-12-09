@@ -79,6 +79,12 @@
 
   .head h1 em { color: var(--gold); font-style: italic; font-weight: 400; }
 
+  .head .pasos { list-style: none; counter-reset: p; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; max-width: 760px; margin: 22px auto 6px; padding: 0; }
+  .head .pasos li { counter-increment: p; flex: 1 1 200px; max-width: 240px; border: 1px solid rgba(217,182,90,.35); border-radius: 6px; padding: 14px 14px 12px; font-size: 14px; line-height: 1.4; text-align: center; color: #e6dcc6; }
+  .head .pasos li::before { content: counter(p); display: block; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; color: var(--gold); line-height: 1; margin-bottom: 6px; }
+  .head .pasos li b { color: #fff; font-weight: 600; }
+  .head .pasos li span { display: block; margin-top: 6px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #a8987a; }
+  .head p.ya { margin-top: 16px; font-size: 13px; color: #a8987a; }
   .head p {
     max-width: 520px;
     margin: 0 auto;
@@ -396,9 +402,13 @@
   <img src="sello.png" alt="Radiografía de tu Cante" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://radiografiadetucante.es/logo.png'}else{this.style.display='none'}">
   <span class="eyebrow">Un servicio de <a href="https://www.juecesyfiscales.es" target="_blank" rel="noopener" style="color:inherit;display:inline-flex;align-items:center;gap:6px;vertical-align:middle">Jueces y Fiscales<img src="logo-jyf.png" alt="" onerror="this.style.display='none'" style="height:30px;width:30px;object-fit:contain;margin:0;filter:none"></a></span>
   <h1>Únete como<br><em>preparador</em></h1>
-  <p>Escucha a opositores que no te conocen y ayúdales a llegar mejor al examen. Rellena en unos segundos este formulario y te avisaremos cuando haya un opositor para ti.</p>
-  <p style="margin-top:12px">Te enviaremos cada cita con la fecha y el enlace de la videollamada. Un clic y estás dentro, sin instalar nada.</p>
-  <p style="margin-top:12px"><strong>¿Ya eres preparador y quieres cambiar tus horarios o algún dato?</strong> Vuelve a rellenar este formulario: al entrar verás tus datos actuales y basta con que cambies lo que quieras.</p>
+  <p>Escucha a opositores que no te conocen y ayúdales a llegar mejor al examen.</p>
+  <ol class="pasos">
+    <li><b>Rellena</b> este formulario<span>2 minutos</span></li>
+    <li><b>Te activamos</b> y aceptas las condiciones por correo<span>Sin papeles</span></li>
+    <li><b>Recibes propuestas</b> y aceptas la hora con un clic<span>Sin instalar nada</span></li>
+  </ol>
+  <p class="ya">¿Ya eres preparador? Vuelve a entrar aquí para cambiar tus horarios o datos.</p>
 </header>
 
 <main>
