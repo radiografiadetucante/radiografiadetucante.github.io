@@ -1053,6 +1053,21 @@
   .pasos h3{ font-family:var(--serif); font-size:22px; color:var(--navy); font-weight:600; }
   .pasos p{ color:var(--tinta2); font-size:16px; }
   .d-aviso{ margin-top:26px; font-family:var(--serif); font-style:italic; font-size:20px; color:var(--tinta); }
+  .fold{ border-top:1px solid var(--navy); margin-top:30px; }
+  .fold > summary{ list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:20px; padding:20px 4px; font-family:var(--serif); font-size:22px; font-weight:600; color:var(--navy); }
+  .fold > summary::-webkit-details-marker{ display:none; }
+  .fold > summary::after{ content:'+'; font-size:32px; color:var(--burdeos); font-weight:400; line-height:1; }
+  .fold[open] > summary::after{ content:'–'; }
+  .fold > .fold-body{ padding-bottom:14px; }
+  .fold > .fold-body > .pasos{ margin-top:0; border-top:0; }
+  .fold > .fold-body > .qas{ margin-top:0; border-top:0; max-width:none; }
+  .fold > .fold-body > .d-dos{ margin-top:0; }
+  .fold + .d-pasos-btns, .d-lead-sim + .d-pasos-btns{ margin-top:24px; }
+  .d-lead-sim{ font-size:18px; line-height:1.6; max-width:760px; margin-top:22px; }
+  .book.cerrado .book-grid{ display:none; }
+  .book:not(.cerrado) .book-abrir{ display:none; }
+  .book-abrir{ padding:26px 0 44px; text-align:center; }
+  .book-abrir p{ max-width:640px; margin:0 auto 22px; color:var(--tinta2); font-size:17px; line-height:1.6; }
   .qa{ border-bottom:1px solid var(--filete); }
   .qas{ margin-top:30px; border-top:1px solid var(--navy); max-width:820px; }
   .qa summary{ list-style:none; cursor:pointer; padding:20px 40px 20px 0; font-family:var(--serif); font-size:22px; font-weight:600; color:var(--navy); position:relative; }
@@ -1207,7 +1222,7 @@
 <a class="jyf-bar top" href="https://www.juecesyfiscales.es" target="_blank" rel="noopener"><span class="jb-pre">Un servicio de</span><img class="jb-word" src="jyf-texto.png" alt="Jueces y Fiscales"><img class="jb-logo" src="logo-jyf-azul.png" alt=""></a>
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
-    <a href="#" class="brand"><img src="sello.png" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://radiografiadetucante.es/logo.png'}else{this.style.display='none'}"><span>Radiografía de tu Cante</span></a>
+    <a href="/" class="brand"><img src="sello.png" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://radiografiadetucante.es/logo.png'}else{this.style.display='none'}"><span>Radiografía de tu Cante</span></a>
   </div>
 </header>
 
@@ -1269,6 +1284,7 @@
 <section class="d-sec d-sec-b d-alt">
   <div class="d-banda"><div class="wrap"><h2 class="d-h2">Cómo se desarrolla</h2></div></div>
   <div class="wrap">
+    <details class="fold" id="como-se-desarrolla"><summary>Ver los cuatro pasos, de la solicitud a tu valoración</summary><div class="fold-body">
     <ol class="pasos">
       <li><h3><span class="paso-n">Paso 1:</span> Rellenas el formulario</h3><p>Tardas un minuto. Entras con tu cuenta de Google, indicas materia y tema, y propones hasta tres franjas de día y hora.</p></li>
       <li><h3><span class="paso-n">Paso 2:</span> Buscamos tu preparador</h3><p>Magistrado, juez o fiscal, nunca el tuyo habitual. Preguntamos a uno que pueda en alguna de tus franjas.</p></li>
@@ -1276,19 +1292,21 @@
       <li><h3><span class="paso-n">Paso 4:</span> Cantas y recibes tu valoración</h3><p>Qué haces bien, qué corregir y dónde estás.</p></li>
     </ol>
     <p class="d-aviso">Nadie más sabrá que has hecho tu Radiografía, salvo que tú decidas contarlo.</p>
-    <div class="d-pasos-btns"><a href="#reservar" class="btn btn-gold">Reservar mi sesión</a><a href="#testimonio" class="btn btn-ghost dark" id="watchBtn"><span class="play"></span>Ver testimonio</a></div>
+    </div></details>
   </div>
 </section>
 
 <!-- SIMULACRO COMPLETO -->
 <section class="d-sec d-sec-b" id="simulacro">
-  <div class="d-banda"><div class="wrap"><h2 class="d-h2">¿Quieres cantar el examen entero?</h2></div></div>
+  <div class="d-banda"><div class="wrap"><h2 class="d-h2">¿Quieres cantar un simulacro completo de cinco temas?</h2></div></div>
   <div class="wrap">
+    <p class="d-lead-sim">Cantas cinco temas durante una hora, como en el examen real, ante un magistrado, juez o fiscal que no te conoce. <b>129&nbsp;€</b> (precio de lanzamiento), que abonas directamente al preparador.</p>
+    <details class="fold" id="como-es-el-simulacro"><summary>Ver cómo funciona el simulacro completo</summary><div class="fold-body">
     <div class="d-dos">
-      <div><h3>El simulacro completo</h3><p>Cantas cinco temas durante una hora, como en el examen real, ante un magistrado, juez o fiscal que no te conoce. Con la presentación, la elaboración del esquema y el feedback del preparador, la sesión dura en total aproximadamente una hora y media.</p></div>
+      <div><h3>Una hora de cante, hora y media en total</h3><p>Cantas durante una hora; en total la sesión dura aproximadamente una hora y media, entre la presentación, la elección de los temas, la elaboración del esquema, el cante de los 5 temas y el feedback del preparador.</p></div>
       <div><h3>Los temas, como prefieras</h3><p>Puedes darle tú los cinco temas o dejar que los elija el preparador. Si hay alguno que no has podido llevar bien preparado, indícale cuáles no quieres que te pregunte.</p></div>
     </div>
-    <p class="d-aviso"><b>129&nbsp;€</b> (precio de lanzamiento), que abonas directamente al preparador · Una hora de cante; en total dura aproximadamente una hora y media, entre la presentación, la elección de los temas, la elaboración del esquema, el cante de los 5 temas y el feedback del preparador.</p>
+    </div></details>
     <div class="d-pasos-btns"><a href="#reservar" class="btn btn-gold" data-producto="simulacro">Reservar mi simulacro completo</a></div>
   </div>
 </section>
@@ -1297,6 +1315,7 @@
 <section class="d-sec d-sec-b" id="preguntas">
   <div class="d-banda"><div class="wrap"><h2 class="d-h2">Preguntas frecuentes</h2></div></div>
   <div class="wrap">
+    <details class="fold" id="faq"><summary>Ver las preguntas frecuentes</summary><div class="fold-body">
     <div class="qas">
 <details class="qa"><summary>¿En qué consiste la sesión?</summary><p>Cantas un tema de tu temario por videollamada, 30 minutos, ante un magistrado, juez o fiscal que no te ha oído nunca. Al terminar te dice qué haces bien y qué debes corregir. Es el ensayo más parecido al examen oral que puedes hacer antes del gran día.</p></details>
 <details class="qa"><summary>¿Quién me escucha?</summary><p>Un preparador que es magistrado, juez o fiscal, según lo que elijas. Nunca es tu preparador habitual: la gracia está en que no te conozca. Si lo deseas, puedes indicar tu preferencia (hombre o mujer, de fuera de tu provincia) y la atenderemos siempre que haya disponibilidad.</p></details>
@@ -1314,6 +1333,7 @@
 <details class="qa"><summary>¿Qué es el simulacro completo?</summary><p>Cantas cinco temas durante una hora, como en el examen. En total dura aproximadamente una hora y media, porque incluye la presentación, la elaboración del esquema, el cante y el feedback del preparador. Puedes darle tú los temas o dejar que los elija el preparador, y decirle cuáles prefieres que no te pregunte. Cuesta 129 € (precio de lanzamiento) y se reserva en el mismo formulario.</p></details>
 <details class="qa"><summary>¿Quién está detrás de este servicio?</summary><p>Radiografía de tu Cante es un servicio de Jueces y Fiscales. Puedes escribirnos o llamarnos al 640 863 719 (de lunes a viernes, de 9 a 14 y de 15 a 19 h) o a info@radiografiadetucante.es.</p></details>
     </div>
+    </div></details>
   </div>
 </section>
 
@@ -1322,6 +1342,7 @@
   <div class="d-banda"><div class="wrap"><h2 class="d-h2">Guías para preparar el oral</h2></div></div>
   <div class="wrap">
     <p class="guias-intro">Lo que conviene saber antes de cantar: cómo es el ejercicio, cómo preparar el cante y cómo llevar los nervios.</p>
+    <details class="fold" id="lista-guias"><summary>Ver las cinco guías</summary><div class="fold-body">
     <div class="guias">
 <a class="guia" href="/como-preparar-el-cante-oposiciones-judicatura.html"><h3>Cómo preparar el cante del examen oral de judicatura</h3><p>Cómo preparar el cante de la oposición a juez o fiscal: reparto del tiempo, esquema, práctica en voz alta, cronómetro y simulacros. Guía práctica.</p><span>Leer la guía</span></a>
 <a class="guia" href="/cantar-ante-alguien-que-no-te-conoce.html"><h3>Por qué conviene cantar ante alguien que no te conoce</h3><p>Por qué ensayar el examen oral de judicatura ante alguien que no te conoce: qué detecta un oído nuevo y cómo aprovechar la experiencia.</p><span>Leer la guía</span></a>
@@ -1329,12 +1350,14 @@
 <a class="guia" href="/como-es-el-examen-oral-judicatura-duracion-y-desarrollo.html"><h3>Cómo es el examen oral de judicatura: duración y desarrollo</h3><p>Duración, número de temas, tiempo de preparación y estructura de los dos ejercicios orales de la oposición a juez y fiscal, convocatoria 2026.</p><span>Leer la guía</span></a>
 <a class="guia" href="/nervios-examen-oral-judicatura.html"><h3>Cómo llevar los nervios en el examen oral de judicatura</h3><p>Consejos prácticos para llevar los nervios del examen oral de la oposición a juez y fiscal: rutinas, ensayo y qué hacer ante un bloqueo.</p><span>Leer la guía</span></a>
     </div>
+    </div></details>
   </div>
 </section>
 
 <!-- FORMULARIO -->
-<section class="book" id="reservar">
+<section class="book cerrado" id="reservar">
   <div class="d-banda"><div class="wrap"><h2 class="d-h2">Solicita tu sesión</h2></div></div>
+  <div class="wrap book-abrir"><p>Propón hasta tres franjas y te confirmamos preparador por correo. Sin compromiso hasta que confirmes.</p><button type="button" class="btn btn-gold" id="abrirForm">Abrir el formulario</button></div>
   <div class="wrap book-grid">
     <aside class="book-aside">
       
@@ -1530,7 +1553,7 @@
 <footer>
   <div class="wrap foot">
     <div>
-      <a href="#" class="brand" style="font-size:18px"><img src="sello.png" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://radiografiadetucante.es/logo.png'}else{this.style.display='none'}">Radiografía de tu Cante</a>
+      <a href="/" class="brand" style="font-size:18px"><img src="sello.png" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://radiografiadetucante.es/logo.png'}else{this.style.display='none'}">Radiografía de tu Cante</a>
       <p style="margin-top:10px"><a href="tel:+34640863719">640 863 719</a> · <a href="mailto:info@radiografiadetucante.es">info@radiografiadetucante.es</a></p>
     </div>
     <div class="foot-links">
@@ -1641,7 +1664,8 @@
     playVideo();
   });
 
-  document.getElementById('watchBtn').addEventListener('click', function(e) {
+  var watchBtn = document.getElementById('watchBtn');
+  if (watchBtn) watchBtn.addEventListener('click', function(e) {
     e.preventDefault();
     document.getElementById('testimonio').scrollIntoView({ behavior: 'smooth', block: 'center' });
     setTimeout(playVideo, 500);
@@ -1882,6 +1906,35 @@
     if (new URLSearchParams(location.search).get('producto') === 'simulacro') { radSim.checked = true; }
   } catch (e) {}
   aplicar();
+
+  // Formulario: cerrado hasta que se pide una sesión
+  (function () {
+    var sec = document.getElementById('reservar');
+    if (!sec) return;
+    function abrirForm(desplazar) {
+      var estabaCerrado = sec.classList.contains('cerrado');
+      sec.classList.remove('cerrado');
+      if (estabaCerrado) {
+        try {
+          if (window.google && google.accounts && google.accounts.id) {
+            google.accounts.id.renderButton(document.getElementById('gbtn'), { theme: 'outline', size: 'large', text: 'signin_with', locale: 'es' });
+          }
+        } catch (e) {}
+      }
+      if (desplazar) setTimeout(function () { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+    }
+    document.getElementById('abrirForm').addEventListener('click', function () { abrirForm(false); });
+    document.querySelectorAll('a[href="#reservar"]').forEach(function (a) {
+      a.addEventListener('click', function (ev) { ev.preventDefault(); abrirForm(true); });
+    });
+    function porUrl() {
+      var quiere = location.hash === '#reservar';
+      try { if (new URLSearchParams(location.search).get('producto') === 'simulacro') quiere = quiere || location.hash === '#reservar'; } catch (e) {}
+      if (quiere) abrirForm(true);
+    }
+    window.addEventListener('hashchange', porUrl);
+    porUrl();
+  })();
   if (radSim.checked && location.hash === '#reservar') {
     var dest = document.getElementById('reservar');
     if (dest) setTimeout(function () { dest.scrollIntoView(); }, 50);

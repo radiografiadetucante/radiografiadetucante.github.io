@@ -83,6 +83,8 @@
   .head .pasos li { counter-increment: p; flex: 1 1 200px; max-width: 240px; border: 1px solid rgba(217,182,90,.35); border-radius: 6px; padding: 14px 14px 12px; font-size: 14px; line-height: 1.4; text-align: center; color: #e6dcc6; }
   .head .pasos li::before { content: counter(p); display: block; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; color: var(--gold); line-height: 1; margin-bottom: 6px; }
   .head .pasos li b { color: #fff; font-weight: 600; }
+  .head .pasos li a.paso-btn { display: inline-block; background: var(--gold); color: #1a1408; font-weight: 700; font-size: 13px; letter-spacing: .5px; padding: 10px 14px; border-radius: 4px; text-decoration: none; }
+  .head .pasos li a.paso-btn:hover { filter: brightness(1.1); }
   .head .pasos li span { display: block; margin-top: 6px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #a8987a; }
   .head p.ya { margin-top: 16px; font-size: 13px; color: #a8987a; }
   .head p {
@@ -399,12 +401,12 @@
 
 <header class="head">
   <a href="index.html" class="back">← Volver a la web</a><br>
-  <img src="sello.png" alt="Radiografía de tu Cante" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://radiografiadetucante.es/logo.png'}else{this.style.display='none'}">
+  <a href="/" aria-label="Radiografía de tu Cante: ir a la página principal" style="display:block;text-decoration:none"><img src="sello.png" alt="Radiografía de tu Cante" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://radiografiadetucante.es/logo.png'}else{this.style.display='none'}"></a>
   <span class="eyebrow">Un servicio de <a href="https://www.juecesyfiscales.es" target="_blank" rel="noopener" style="color:inherit;display:inline-flex;align-items:center;gap:6px;vertical-align:middle">Jueces y Fiscales<img src="logo-jyf.png" alt="" onerror="this.style.display='none'" style="height:30px;width:30px;object-fit:contain;margin:0;filter:none"></a></span>
   <h1>Únete como<br><em>preparador</em></h1>
   <p>Escucha a opositores que no te conocen y ayúdales a llegar mejor al examen.</p>
   <ol class="pasos">
-    <li><b>Rellena</b> este formulario<span>2 minutos</span></li>
+    <li><a href="#prepForm" class="paso-btn">Rellena este formulario</a><span>2 minutos</span></li>
     <li><b>Verificamos tu perfil</b> y te activamos; aceptas las condiciones por correo<span>Solo magistrados, jueces y fiscales</span></li>
     <li><b>Recibes propuestas</b> y aceptas con un clic solo las que te encajen<span>Sin instalar nada</span></li>
   </ol>
