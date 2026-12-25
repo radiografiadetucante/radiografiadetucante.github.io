@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /datos/
 
 Sitemap: https://radiografiadetucante.es/sitemap.xml
